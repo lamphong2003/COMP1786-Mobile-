@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textViewTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create New Contact"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="70dp"/>
+
+    <!-- Chọn Avatar -->
+    <TextView
+        android:id="@+id/tvSelectAvatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Avatar:"
+        android:layout_marginTop="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textViewTitle"/>
+
+    <LinearLayout
+        android:id="@+id/avatarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSelectAvatar">
+
+        <!-- 4 Hình Avatar để chọn - Đã cập nhật src -->
+        <ImageView
+            android:id="@+id/avatar1"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/avatar1"
+            android:layout_margin="10dp"
+            android:background="#CCCCCC"
+            android:padding="5dp"
+            android:clickable="true"/>
+
+        <ImageView
+            android:id="@+id/avatar2"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/avatar2"
+            android:layout_margin="10dp"
+            android:padding="5dp"
+            android:clickable="true"/>
+
+        <ImageView
+            android:id="@+id/avatar3"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/avatar3"
+            android:layout_margin="10dp"
+            android:padding="5dp"
+            android:clickable="true"/>
+
+        <ImageView
+            android:id="@+id/avatar4"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/avatar4"
+            android:layout_margin="10dp"
+            android:padding="5dp"
+            android:clickable="true"/>
+
+        <ImageView
+            android:id="@+id/avatar5"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/avatar5"
+            android:layout_margin="10dp"
+            android:padding="5dp"
+            android:clickable="true"/>
+    </LinearLayout>
+
+    <!-- Form Nhập liệu -->
+    <EditText
+        android:id="@+id/edtName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        app:layout_constraintTop_toBottomOf="@id/avatarContainer"
+        android:layout_marginTop="20dp"/>
+
+    <EditText
+        android:id="@+id/edtDob"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Date of Birth (dd/mm/yyyy)"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/edtName"
+        android:layout_marginTop="10dp"/>
+
+    <EditText
+        android:id="@+id/edtEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Email"
+        android:inputType="textEmailAddress"
+        app:layout_constraintTop_toBottomOf="@id/edtDob"
+        android:layout_marginTop="10dp"/>
+
+    <!-- Các nút bấm --><Button
+    android:id="@+id/btnSave"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:text="Save Contact"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toStartOf="@+id/btnView"
+    app:layout_constraintTop_toBottomOf="@id/edtEmail"
+    android:layout_marginTop="30dp"
+    android:layout_marginEnd="10dp"/>
+
+    <Button
+        android:id="@+id/btnView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="View Details"
+        app:layout_constraintStart_toEndOf="@+id/btnSave"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtEmail"
+        android:layout_marginTop="30dp"
+        android:backgroundTint="#FF5722"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
